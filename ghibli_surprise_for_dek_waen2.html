@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ถึงเด่กแว่นของเค้า 💙</title>
+
+    <!-- โหลดฟอนต์ภาษาไทยน่ารักอ่านง่าย (Mali & Itim) จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ตั้งค่าสีและฟอนต์เพิ่มเติมสำหรับ Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mali: ['Mali', 'cursive'],
+                        itim: ['Itim', 'cursive'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F6F2E9',
+                            200: '#EDE5D5',
+                        },
+                        navy: {
+                            soft: '#3D5486',
+                            deep: '#2E4068',
+                            pastel: '#A8BCDF',
+                            mist: '#DCE5F4',
+                        },
+                        blush: '#E88D9C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ===== พื้นฐานและพื้นหลังลายจุดโพกาดอทพาสเทล ===== */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mali', cursive;
+            background-color: #FDFBF7;
+            /* ลายจุดโพกาดอทพาสเทลอ่อนๆ สีน้ำเงินกรมจางๆ */
+            background-image:
+                radial-gradient(#DCE5F4 2.5px, transparent 2.5px),
+                radial-gradient(#E8EEF8 2.5px, #FDFBF7 2.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            color: #2E4068;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== กรอบการ์ดหลักสไตล์ขาวนวล-น้ำเงินกรม ===== */
+        .ghibli-card {
+            background: rgba(253, 251, 247, 0.94);
+            border: 3px solid #2E4068;
+            box-shadow:
+                0 0 0 5px #FDFBF7,
+                0 0 0 7px #A8BCDF,
+                0 18px 38px -10px rgba(46, 64, 104, 0.22);
+            border-radius: 28px;
+            position: relative;
+        }
+
+        /* ===== แอนิเมชันลอยนุ่มนวลสไตล์จิบลิ ===== */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes driftCloud {
+            0% { transform: translateX(-12px); }
+            50% { transform: translateX(12px); }
+            100% { transform: translateX(-12px); }
+        }
+        @keyframes sootBounce {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            45% { transform: translateY(-7px) scale(0.95, 1.05); }
+            55% { transform: translateY(-7px) scale(0.95, 1.05); }
+            90% { transform: translateY(0) scale(1.06, 0.94); }
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes shakeBtn {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px) rotate(-2deg); }
+            40% { transform: translateX(6px) rotate(2deg); }
+            60% { transform: translateX(-5px) rotate(-1deg); }
+            80% { transform: translateX(5px) rotate(1deg); }
+        }
+
+        .animate-float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+        .animate-float-gentle { animation: floatGentle 3s ease-in-out infinite; }
+        .animate-drift { animation: driftCloud 8s ease-in-out infinite; }
+        .animate-soot { animation: sootBounce 2.2s ease-in-out infinite; }
+        .animate-heartbeat { animation: heartBeat 1.8s ease-in-out infinite; }
+        .animate-pop { animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-shake { animation: shakeBtn 0.4s ease-in-out; }
+
+        /* ===== เอฟเฟกต์สแกนลายนิ้วมือ ===== */
+        .fingerprint-pad {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .fingerprint-pad.scanning {
+            transform: scale(0.95);
+            box-shadow: 0 0 0 8px rgba(168, 188, 223, 0.45), 0 0 24px rgba(61, 84, 134, 0.35);
+        }
+        .scan-beam {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, transparent, #3D5486, #E88D9C, #3D5486, transparent);
+            box-shadow: 0 0 12px #3D5486;
+            top: -10%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .fingerprint-pad.scanning .scan-beam {
+            opacity: 1;
+            animation: scanMove 1.2s linear infinite;
+        }
+        @keyframes scanMove {
+            0% { top: 5%; }
+            50% { top: 90%; }
+            100% { top: 5%; }
+        }
+
+        /* ===== ซองจดหมายและสมุดมีเส้นบรรทัด ===== */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* กระดาษสมุดมีเส้นบรรทัด */
+        .notebook-paper {
+            background-color: #FDFBF7;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                #DCE5F4 31px,
+                #DCE5F4 32px
+            );
+            line-height: 32px;
+            border: 2px solid #A8BCDF;
+            box-shadow: inset 4px 0 0 #E88D9C, 0 10px 25px -8px rgba(46, 64, 104, 0.15);
+        }
+
+        /* ปุ่มสไตล์น่ารัก */
+        .btn-navy {
+            background: linear-gradient(135deg, #3D5486 0%, #2E4068 100%);
+            color: #FDFBF7;
+            box-shadow: 0 6px 0 #1E2C4A, 0 10px 20px rgba(46, 64, 104, 0.25);
+            transition: all 0.18s ease;
+        }
+        .btn-navy:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #1E2C4A, 0 12px 22px rgba(46, 64, 104, 0.3);
+        }
+        .btn-navy:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #1E2C4A, 0 4px 10px rgba(46, 64, 104, 0.2);
+        }
+        .btn-navy:disabled {
+            background: #A8BCDF;
+            color: #FDFBF7;
+            box-shadow: 0 4px 0 #89A3CF;
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+
+        .btn-cream {
+            background: #F6F2E9;
+            color: #2E4068;
+            border: 2px solid #3D5486;
+            box-shadow: 0 4px 0 #A8BCDF;
+            transition: all 0.18s ease;
+        }
+        .btn-cream:hover {
+            background: #EDE5D5;
+        }
+
+        /* เคอร์เซอร์กระพริบตอนพิมพ์ข้อความ */
+        .typing-cursor::after {
+            content: '|';
+            display: inline-block;
+            margin-left: 2px;
+            color: #E88D9C;
+            animation: blinkCursor 0.75s infinite;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Canvas สำหรับกระดาษโปรย Confetti */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* ซ่อนหน้าเว็บที่ไม่ใช่หน้าปัจจุบัน */
+        .scene {
+            display: none;
+        }
+        .scene.active {
+            display: block;
+            animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative">
+
+    <!-- Canvas สำหรับเอฟเฟกต์กระดาษโปรย (Confetti) -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ===== ของตกแต่งพื้นหลังสไตล์ Studio Ghibli (ก้อนเมฆ ใบไม้ ภูตถ่าน หัวใจ) ===== -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- ก้อนเมฆซ้ายบน -->
+        <svg class="absolute top-6 left-4 sm:left-12 w-24 sm:w-32 text-navy-mist opacity-80 animate-drift" viewBox="0 0 120 60" fill="currentColor">
+            <path d="M25,48 C14,48 6,40 6,30 C6,21 13,13 22,12 C26,5 34,2 43,4 C50,1 60,2 67,8 C74,5 84,7 89,14 C98,15 106,22 106,32 C106,41 98,48 88,48 Z"/>
+        </svg>
+        <!-- ก้อนเมฆขวาบน -->
+        <svg class="absolute top-14 right-4 sm:right-16 w-20 sm:w-28 text-navy-mist opacity-70 animate-drift" style="animation-delay: -3s;" viewBox="0 0 120 60" fill="currentColor">
+            <path d="M25,48 C14,48 6,40 6,30 C6,21 13,13 22,12 C26,5 34,2 43,4 C50,1 60,2 67,8 C74,5 84,7 89,14 C98,15 106,22 106,32 C106,41 98,48 88,48 Z"/>
+        </svg>
+        <!-- ใบไม้ลอยซ้ายล่าง -->
+        <svg class="absolute bottom-10 left-6 sm:left-16 w-10 sm:w-12 text-navy-pastel opacity-75 animate-float-slow" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M52,10 C32,10 14,22 12,48 C12,50 14,52 16,52 C42,50 54,32 54,12 C54,11 53,10 52,10 Z"/>
+            <path d="M14,50 L44,20" stroke="#FDFBF7" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <!-- ภูตถ่านตัวจิ๋วขวาล่าง -->
+        <svg class="absolute bottom-8 right-6 sm:right-16 w-12 sm:w-14 animate-soot opacity-85" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="18" fill="#2E4068"/>
+            <path d="M32,12 L34,18 M46,18 L42,23 M52,34 L46,34 M46,48 L42,43 M32,54 L32,48 M18,48 L22,43 M12,34 L18,34 M18,18 L22,23" stroke="#2E4068" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="26" cy="32" r="4.5" fill="#FDFBF7"/>
+            <circle cx="38" cy="32" r="4.5" fill="#FDFBF7"/>
+            <circle cx="27" cy="32" r="2" fill="#1E2C4A"/>
+            <circle cx="37" cy="32" r="2" fill="#1E2C4A"/>
+        </svg>
+    </div>
+
+    <!-- ===== การ์ดหลักตรงกลาง ===== -->
+    <main class="ghibli-card w-full max-w-md sm:max-w-lg p-6 sm:p-8 z-10 my-4">
+
+        <!-- ของตกแต่งมุมบนของการ์ด (หัวใจและดาวจิ๋ว) -->
+        <div class="flex items-center justify-between mb-4 text-xs sm:text-sm text-navy-soft/80 font-itim">
+            <span class="flex items-center gap-1.5 bg-navy-mist/60 px-3 py-1 rounded-full">
+                <span class="text-blush animate-heartbeat inline-block">♥</span>
+                <span>For Dek Waen</span>
+            </span>
+            <span class="flex items-center gap-1 text-navy-pastel">
+                <span>✦</span>
+                <span>☁</span>
+                <span>✦</span>
+            </span>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- หน้า 1: หน้า Loading                                     -->
+        <!-- ======================================================= -->
+        <section id="scene-1" class="scene active text-center py-4">
+            <!-- ===== จุดเปลี่ยนรูปภาพ/ตัวการ์ตูนหน้า 1 (สามารถลบ <svg> แล้วใส่ <img src="URLรูปภาพ" class="w-36 h-36 mx-auto rounded-2xl object-cover"> แทนได้เลย) ===== -->
+            <div class="mb-5 flex justify-center">
+                <svg class="w-36 h-36 animate-float-gentle" viewBox="0 0 160 160" fill="none">
+                    <!-- เงาใต้ตัว -->
+                    <ellipse cx="80" cy="142" rx="44" ry="8" fill="#DCE5F4"/>
+                    <!-- ใบไม้บนหัว -->
+                    <path d="M80,32 C80,22 92,16 100,22 C96,30 86,33 80,32 Z" fill="#A8BCDF" stroke="#2E4068" stroke-width="2.5"/>
+                    <path d="M80,36 L80,28" stroke="#2E4068" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- หูโทโทโร่ -->
+                    <path d="M54,48 L48,24 L66,40 Z" fill="#3D5486" stroke="#2E4068" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M106,48 L112,24 L94,40 Z" fill="#3D5486" stroke="#2E4068" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- ลำตัวโทโทโร่โทนน้ำเงินกรม -->
+                    <path d="M40,108 C40,66 54,40 80,40 C106,40 120,66 120,108 C120,130 104,138 80,138 C56,138 40,130 40,108 Z" fill="#3D5486" stroke="#2E4068" stroke-width="3"/>
+                    <!-- ท้องสีขาวนวล -->
+                    <ellipse cx="80" cy="104" rx="30" ry="26" fill="#FDFBF7"/>
+                    <!-- ลายบนท้อง -->
+                    <path d="M64,95 Q68,90 72,95 M76,92 Q80,87 84,92 M88,95 Q92,90 96,95" stroke="#A8BCDF" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    <path d="M69,106 Q73,101 77,106 M83,106 Q87,101 91,106" stroke="#A8BCDF" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    <!-- ตา -->
+                    <circle cx="63" cy="64" r="6" fill="#FDFBF7"/>
+                    <circle cx="97" cy="64" r="6" fill="#FDFBF7"/>
+                    <circle cx="64" cy="64" r="3" fill="#1E2C4A"/>
+                    <circle cx="96" cy="64" r="3" fill="#1E2C4A"/>
+                    <!-- แก้มชมพู -->
+                    <ellipse cx="54" cy="72" rx="5" ry="3" fill="#E88D9C" opacity="0.7"/>
+                    <ellipse cx="106" cy="72" rx="5" ry="3" fill="#E88D9C" opacity="0.7"/>
+                    <!-- จมูกและหนวด -->
+                    <ellipse cx="80" cy="66" rx="4" ry="2.5" fill="#1E2C4A"/>
+                    <path d="M46,68 L32,66 M46,74 L33,76 M114,68 L128,66 M114,74 L127,76" stroke="#2E4068" stroke-width="2" stroke-linecap="round"/>
+                    <!-- ภูตถ่านตัวจิ๋วข้างๆ -->
+                    <g class="animate-soot">
+                        <circle cx="132" cy="126" r="11" fill="#2E4068"/>
+                        <circle cx="129" cy="125" r="2.6" fill="#FDFBF7"/>
+                        <circle cx="135" cy="125" r="2.6" fill="#FDFBF7"/>
+                        <circle cx="129" cy="125" r="1.2" fill="#1E2C4A"/>
+                        <circle cx="135" cy="125" r="1.2" fill="#1E2C4A"/>
+                    </g>
+                </svg>
+            </div>
+
+            <h1 id="loading-title" class="text-xl sm:text-2xl font-bold text-navy-deep mb-2 leading-relaxed">
+                <!-- ข้อความถูกดึงจาก CONFIG.loading.title -->
+            </h1>
+            <p id="loading-status" class="text-sm text-navy-soft/80 mb-5 font-itim">
+                กำลังจัดเตรียมความน่ารัก...
+            </p>
+
+            <!-- แถบเปอร์เซ็นต์วิ่ง -->
+            <div class="w-full bg-cream-200 rounded-full h-5 p-1 border-2 border-navy-deep overflow-hidden shadow-inner">
+                <div id="loading-bar" class="h-full bg-gradient-to-r from-navy-pastel via-navy-soft to-navy-deep rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+            </div>
+            <div class="mt-2.5 flex justify-between items-center text-sm font-bold text-navy-deep">
+                <span class="text-blush">♥</span>
+                <span id="loading-percent">0%</span>
+                <span class="text-blush">♥</span>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- หน้า 2: หน้าเกริ่นนำก่อนถาม                              -->
+        <!-- ======================================================= -->
+        <section id="scene-2" class="scene text-center py-4">
+            <!-- ===== จุดเปลี่ยนรูปภาพ/ตัวการ์ตูนหน้า 2 (สามารถลบ <svg> แล้วใส่ <img src="URLรูปภาพ"> แทนได้เลย) ===== -->
+            <div class="mb-5 flex justify-center">
+                <svg class="w-36 h-36 animate-float-slow" viewBox="0 0 160 160" fill="none">
+                    <!-- ร่มสีน้ำเงินกรม -->
+                    <path d="M35,58 C35,30 125,30 125,58 Z" fill="#3D5486" stroke="#2E4068" stroke-width="3"/>
+                    <path d="M80,30 L80,104 C80,110 73,110 73,104" stroke="#2E4068" stroke-width="3" stroke-linecap="round"/>
+                    <!-- โทโทโร่ตัวจิ๋วสีขาวนวลใต้ร่ม -->
+                    <ellipse cx="95" cy="112" rx="22" ry="26" fill="#FDFBF7" stroke="#2E4068" stroke-width="3"/>
+                    <path d="M82,90 L78,74 L89,86 Z" fill="#FDFBF7" stroke="#2E4068" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M108,90 L112,74 L101,86 Z" fill="#FDFBF7" stroke="#2E4068" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="88" cy="102" r="2.8" fill="#2E4068"/>
+                    <circle cx="102" cy="102" r="2.8" fill="#2E4068"/>
+                    <ellipse cx="82" cy="107" rx="3.5" ry="2" fill="#E88D9C" opacity="0.7"/>
+                    <ellipse cx="108" cy="107" rx="3.5" ry="2" fill="#E88D9C" opacity="0.7"/>
+                    <!-- หัวใจลอยรอบๆ -->
+                    <path class="animate-heartbeat" style="transform-origin: 48px 92px;" d="M48,98 C48,98 38,91 38,85 C38,81 41,79 44,79 C46,79 47.5,80.5 48,82 C48.5,80.5 50,79 52,79 C55,79 58,81 58,85 C58,91 48,98 48,98 Z" fill="#E88D9C"/>
+                    <circle cx="128" cy="82" r="3" fill="#A8BCDF"/>
+                    <circle cx="36" cy="118" r="2.5" fill="#A8BCDF"/>
+                </svg>
+            </div>
+
+            <h2 id="intro-title" class="text-2xl sm:text-3xl font-bold text-navy-deep mb-3 leading-snug">
+                <!-- ข้อความถูกดึงจาก CONFIG.intro.title -->
+            </h2>
+            <p id="intro-subtitle" class="text-sm sm:text-base text-navy-soft/85 mb-7 font-itim">
+                <!-- ข้อความถูกดึงจาก CONFIG.intro.subtitle -->
+            </p>
+
+            <button id="btn-intro-next" class="btn-navy px-8 py-3.5 rounded-2xl text-lg font-bold tracking-wide inline-flex items-center gap-2">
+                <span id="intro-btn-text"></span>
+                <span>✨</span>
+            </button>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- หน้า 3: หน้าสแกนลายนิ้วมือ                               -->
+        <!-- ======================================================= -->
+        <section id="scene-3" class="scene text-center py-3">
+            <!-- ===== จุดเปลี่ยนรูปภาพ/ตัวการ์ตูนหน้า 3 (สามารถลบ <svg> แล้วใส่ <img src="URLรูปภาพ"> แทนได้เลย) ===== -->
+            <div class="mb-3 flex justify-center">
+                <svg class="w-20 h-20 animate-soot" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="42" r="22" fill="#2E4068"/>
+                    <path d="M40,14 L40,22 M58,22 L52,28 M66,42 L58,42 M58,60 L52,54 M40,68 L40,60 M22,60 L28,54 M14,42 L22,42 M22,22 L28,28" stroke="#2E4068" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="33" cy="40" r="5.5" fill="#FDFBF7"/>
+                    <circle cx="47" cy="40" r="5.5" fill="#FDFBF7"/>
+                    <circle cx="34" cy="40" r="2.5" fill="#1E2C4A"/>
+                    <circle cx="46" cy="40" r="2.5" fill="#1E2C4A"/>
+                    <!-- แว่นตาจิ๋วให้ภูตถ่าน -->
+                    <circle cx="33" cy="40" r="7" stroke="#A8BCDF" stroke-width="2"/>
+                    <circle cx="47" cy="40" r="7" stroke="#A8BCDF" stroke-width="2"/>
+                    <line x1="40" y1="40" x2="40" y2="40" stroke="#A8BCDF" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <h2 id="scan-title" class="text-lg sm:text-xl font-bold text-navy-deep mb-2 leading-relaxed">
+                <!-- ข้อความถูกดึงจาก CONFIG.scan.title -->
+            </h2>
+            <p id="scan-hint" class="text-sm text-navy-soft/85 mb-5 font-itim min-h-[24px]">
+                <!-- ข้อความคำแนะนำ / แจ้งเตือน -->
+            </p>
+
+            <!-- ปุ่มกดค้างสแกนลายนิ้วมือ -->
+            <div class="flex justify-center mb-5">
+                <button id="fingerprint-btn" type="button" aria-label="กดค้างเพื่อสแกนลายนิ้วมือ"
+                    class="fingerprint-pad w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-cream-100 border-4 border-navy-deep flex items-center justify-center shadow-md cursor-pointer focus:outline-none">
+                    <div class="scan-beam"></div>
+                    <!-- ไอคอนลายนิ้วมือ SVG -->
+                    <svg class="w-16 h-16 sm:w-20 sm:h-20 text-navy-soft transition-colors duration-200" id="fingerprint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                        <path d="M2 12a10 10 0 0 1 18-6"/>
+                        <path d="M2 16h.01"/>
+                        <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                        <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                        <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- แถบความคืบหน้าการสแกน -->
+            <div class="w-full max-w-xs mx-auto bg-cream-200 rounded-full h-4 p-0.5 border-2 border-navy-deep overflow-hidden">
+                <div id="scan-bar" class="h-full bg-gradient-to-r from-blush via-navy-pastel to-navy-deep rounded-full transition-all duration-75" style="width: 0%"></div>
+            </div>
+            <p id="scan-percent" class="mt-2 text-base font-bold text-navy-deep">0%</p>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- หน้า 4: หน้าคำกวนๆ (3 รอบ) + คำถามหลัก + ปุ่มขี้เล่น     -->
+        <!-- ======================================================= -->
+        <section id="scene-4" class="scene text-center py-3">
+            <!-- ===== จุดเปลี่ยนรูปภาพ/ตัวการ์ตูนหน้า 4 (สามารถลบ <svg> แล้วใส่ <img src="URLรูปภาพ"> แทนได้เลย) ===== -->
+            <div class="mb-4 flex justify-center">
+                <svg id="scene4-svg" class="w-28 h-28 animate-float-gentle" viewBox="0 0 140 140" fill="none">
+                    <!-- ก้อนเมฆรองนั่ง -->
+                    <path d="M25,112 C16,112 10,105 10,97 C10,90 16,84 24,84 C28,77 38,75 46,79 C54,73 68,74 75,81 C83,76 96,78 102,85 C112,85 120,92 120,101 C120,108 113,112 104,112 Z" fill="#DCE5F4"/>
+                    <!-- โทโทโร่ตัวน้อยถือหัวใจ -->
+                    <ellipse cx="70" cy="76" rx="26" ry="30" fill="#3D5486" stroke="#2E4068" stroke-width="2.8"/>
+                    <path d="M54,52 L48,32 L63,46 Z" fill="#3D5486" stroke="#2E4068" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M86,52 L92,32 L77,46 Z" fill="#3D5486" stroke="#2E4068" stroke-width="2.5" stroke-linejoin="round"/>
+                    <ellipse cx="70" cy="84" rx="18" ry="16" fill="#FDFBF7"/>
+                    <circle cx="60" cy="64" r="3.5" fill="#FDFBF7"/>
+                    <circle cx="80" cy="64" r="3.5" fill="#FDFBF7"/>
+                    <circle cx="61" cy="64" r="1.8" fill="#1E2C4A"/>
+                    <circle cx="79" cy="64" r="1.8" fill="#1E2C4A"/>
+                    <ellipse cx="70" cy="66" rx="2.5" ry="1.5" fill="#1E2C4A"/>
+                    <!-- หัวใจกลางอก -->
+                    <path class="animate-heartbeat" style="transform-origin: 70px 85px;" d="M70,92 C70,92 60,85 60,79 C60,76 63,74 66,74 C68,74 69.5,75.5 70,77 C70.5,75.5 72,74 74,74 C77,74 80,76 80,79 C80,85 70,92 70,92 Z" fill="#E88D9C"/>
+                </svg>
+            </div>
+
+            <!-- โซนแสดงคำกวนๆ (Step 4A, 4B, 4C) -->
+            <div id="tease-container">
+                <div class="bg-cream-100/90 border-2 border-navy-pastel rounded-2xl p-5 mb-5 min-h-[115px] flex items-center justify-center shadow-inner">
+                    <p id="tease-text" class="text-lg sm:text-xl font-bold text-navy-deep leading-relaxed"></p>
+                </div>
+
+                <!-- แสดงตัวเลขนับ 1 ถึง 5 วิ อย่างชัดเจน -->
+                <div id="tease-timer-badge" class="hidden items-center gap-2 bg-navy-mist/80 text-navy-deep px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                    <span>⏳</span>
+                    <span id="tease-timer-label">รอสักครู่... 1 / 5 วิ</span>
+                </div>
+
+                <div>
+                    <button id="btn-tease-next" disabled class="btn-navy px-7 py-3.5 rounded-2xl text-base sm:text-lg font-bold w-full sm:w-auto min-w-[220px]">
+                        <!-- ชื่อปุ่มจาก CONFIG -->
+                    </button>
+                </div>
+            </div>
+
+            <!-- หน้านับเวลา 5 วินาที ก่อนคำถามหลัก -->
+            <div id="countdown-container" class="hidden">
+                <div class="bg-cream-100/90 border-2 border-navy-deep rounded-2xl p-5 mb-4 shadow-inner">
+                    <p class="text-xl sm:text-2xl font-bold text-navy-deep mb-3">ตั้งใจฟังนะ...</p>
+                    <p id="countdown-number" class="text-7xl font-bold text-navy-soft">1</p>
+                </div>
+            </div>
+
+            <!-- โซนคำถามหลัก (Step 4D) -->
+            <div id="question-container" class="hidden">
+                <div class="bg-cream-100/90 border-2 border-navy-deep rounded-2xl p-5 mb-6 shadow-inner">
+                    <p id="main-question-text" class="text-xl sm:text-2xl font-bold text-navy-deep leading-relaxed">
+                        <!-- ข้อความจาก CONFIG.question.title -->
+                    </p>
+                </div>
+
+                <!-- พื้นที่วางปุ่มตอบรับและปุ่มปฏิเสธขี้เล่น -->
+                <div id="question-buttons-area" class="flex flex-col items-center justify-center gap-4 min-h-[140px] relative">
+                    <button id="btn-accept" class="btn-navy px-10 py-4 rounded-2xl text-xl font-bold transition-all duration-300 z-20">
+                        <!-- ข้อความจาก CONFIG.question.acceptBtn -->
+                    </button>
+
+                    <button id="btn-reject" class="btn-cream px-6 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all duration-200 z-10">
+                        <!-- ข้อความจาก CONFIG.question.rejectBtn -->
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- หน้า 5: หน้าเฉลย / แสดงความยินดี / จดหมายความในใจ        -->
+        <!-- ======================================================= -->
+        <section id="scene-5" class="scene text-center py-2">
+            <!-- ===== จุดเปลี่ยนรูปภาพ/ตัวการ์ตูนหน้า 5 (สามารถลบ <svg> แล้วใส่ <img src="URLรูปภาพ"> แทนได้เลย) ===== -->
+            <div class="mb-3 flex justify-center">
+                <svg class="w-24 h-24 animate-float-slow" viewBox="0 0 120 120" fill="none">
+                    <!-- หัวใจคู่ -->
+                    <path class="animate-heartbeat" style="transform-origin: 60px 60px;" d="M60,96 C60,96 22,70 22,44 C22,30 33,20 45,20 C52,20 57,24 60,30 C63,24 68,20 75,20 C87,20 98,30 98,44 C98,70 60,96 60,96 Z" fill="#E88D9C" stroke="#2E4068" stroke-width="3"/>
+                    <!-- ประกายวิ้งๆ -->
+                    <path d="M22,22 L25,14 L28,22 L36,25 L28,28 L25,36 L22,28 L14,25 Z" fill="#3D5486"/>
+                    <path d="M96,76 L98,70 L100,76 L106,78 L100,80 L98,86 L96,80 L90,78 Z" fill="#A8BCDF"/>
+                </svg>
+            </div>
+
+            <h2 id="celebrate-title" class="text-2xl sm:text-3xl font-bold text-navy-deep mb-2 leading-snug">
+                <!-- ข้อความจาก CONFIG.celebrate.title -->
+            </h2>
+            <p class="text-sm text-navy-soft/80 mb-5 font-itim">เย้ในที่สุดเธอก็เป็นแฟนเค้าแล้วนะ ✨</p>
+
+            <!-- ซองจดหมายให้กดเปิดอ่าน -->
+            <div id="envelope-section" class="my-4 flex flex-col items-center">
+                <div id="envelope-trigger" class="envelope-wrapper relative w-64 h-44 bg-cream-100 border-3 border-navy-deep rounded-2xl shadow-lg flex items-center justify-center overflow-hidden" style="border: 3px solid #2E4068;">
+                    <!-- ฝาซองจดหมาย -->
+                    <div class="envelope-flap absolute top-0 left-0 w-full h-1/2 bg-navy-mist/90 border-b-2 border-navy-deep z-10"
+                         style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                    <!-- เส้นพับด้านล่าง -->
+                    <div class="absolute bottom-0 left-0 w-full h-1/2 bg-cream-200/70"
+                         style="clip-path: polygon(0 100%, 50% 25%, 100% 100%);"></div>
+                    <!-- ตราประทับหัวใจ -->
+                    <div class="z-20 w-12 h-12 rounded-full bg-blush border-2 border-navy-deep flex items-center justify-center text-cream-50 text-xl shadow-md animate-heartbeat">
+                        ♥
+                    </div>
+                </div>
+                <p id="envelope-prompt" class="mt-3 text-sm sm:text-base font-bold text-navy-soft animate-bounce">
+                    <!-- ข้อความจาก CONFIG.celebrate.envelopePrompt -->
+                </p>
+            </div>
+
+            <!-- กล่องจดหมายสไตล์สมุดมีเส้นบรรทัด (ซ่อนไว้จนกว่าจะกดซอง) -->
+            <div id="letter-section" class="hidden text-left mt-4 animate-pop">
+                <div class="notebook-paper rounded-2xl p-5 sm:p-6 text-navy-deep text-sm sm:text-base font-mali relative">
+                    <!-- ไอคอนใบไม้จิ๋วมุมกระดาษ -->
+                    <span class="absolute top-3 right-4 text-navy-pastel text-lg">🍃</span>
+
+                    <div id="letter-paragraphs" class="space-y-4">
+                        <!-- ย่อหน้าจดหมายจะค่อยๆ พิมพ์ปรากฏทีละย่อหน้า -->
+                    </div>
+                </div>
+
+                <!-- ปุ่มเล่นซ้ำ -->
+                <div class="text-center mt-6">
+                    <button id="btn-replay" class="btn-cream px-6 py-2.5 rounded-2xl text-sm sm:text-base font-bold inline-flex items-center gap-2">
+                        <span id="replay-btn-text"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // ===== แก้ไขข้อความตรงนี้ (สามารถเปลี่ยนข้อความทุกหน้าได้ง่ายๆ ที่นี่) =====
+        // =========================================================================
+        const CONFIG = {
+            // หน้า 1: หน้า Loading
+            loading: {
+                title: "กำลังเตรียมหน้าเว็ป ไอ้แว่นรอก่อน",
+                statuses: [
+                    "กำลังปลุกโทโทโร่...",
+                    "กำลังเก็บภูตถ่านใส่กระเป๋า...",
+                    "ใกล้เสร็จแล้ว อดใจรอนิดนึงนะไอ่แว่น!",
+                    "พร้อมแล้ววว!"
+                ]
+            },
+
+            // หน้า 2: หน้าเกริ่นนำก่อนถาม
+            intro: {
+                title: "พร้อมยัง ถ้าพร้อมก็กดเลอ",
+                subtitle: "มีอะไรจะบอกด้วยแหละ แต่ต้องผ่านด่านก่อนนะ ☁️💙",
+                buttonText: "พร้อมแล้วจิ้มๆ"
+            },
+
+            // หน้า 3: หน้าสแกนลายนิ้วมือ
+            scan: {
+                title: "ก่อนไปหน้าหลักขอเช็คก่อนว่าใช่เด่กแว่นของเค้ามั้ย",
+                defaultHint: "กดค้างไว้ที่ลายนิ้วมือจนกว่าจะครบ 100% นะ 👆",
+                earlyReleaseHint: "กดค้างไว้ก่อนสิ อย่าเพิ่งปล่อย! 😜",
+                successHint: "ยืนยันตัวตนสำเร็จ! ใช่เด่กแว่นตัวจริง 💙✨"
+            },
+
+            // หน้า 4: ลำดับคำกวนๆ 3 รอบ (แต่ละรอบปุ่มจะนับ 1 ถึง 5 วิก่อนกดได้)
+            teaseSteps: [
+                {
+                    text: "ฮั่นแน่!! อยากรู้อะดิ้ คืออะไรถ้าอยากรู้ก็กดฟังสิ",
+                    buttonText: "ยอมฟังเค้าสักหน่อย",
+                    waitSeconds: 3
+                },
+                {
+                    text: "ฟังอยู่จีงๆ ซะด้วย แต่เว็ปเนี่ยไม่มีเสียงหรอกนะ ไอ่แว่น 654555465",
+                    buttonText: "โอ๊ย ไอ้เต่า! เดี๋ยวตีเลยนี้!",
+                    waitSeconds: 3
+                },
+                {
+                    text: "เอาดีๆ ละ รอบนี้แหละได้ยินแน่",
+                    buttonText: "จะได้ฟังแล้วใช่มั้ย ไอ้เต๋าเอ่ย!!",
+                    waitSeconds: 3
+                }
+            ],
+
+            // หน้า 4 (ต่อ): คำถามหลัก และปุ่มขี้เล่น
+            question: {
+                title: "ฟังแล้วหละสินะคะ และคำตอบหละคะะ",
+                acceptBtn: "เป็นนน",
+                rejectBtn: "ไม่เป็น",
+                // ข้อความกวนๆ / อ้อน ที่จะเปลี่ยนไปเรื่อยๆ เมื่อพยายามกดปุ่มปฏิเสธ
+                rejectTeaseTexts: [
+                    "แน่ใจหร๊อไอ่เด่กแว่น? 🤔",
+                    "กดผิดป่าววว",
+                    "ไม่ให้กด! 😜",
+                    "เป็นเถอะน้าา 🥺",
+                    "เด่กแว่น! ไม่ใจร้ายกันสิคะะ 🥺",
+                    "ปุ่มนี้เสียแล้ว กดอีกปุ่มเส้ ไอ่แว่น!"
+                ]
+            },
+
+            // หน้า 5: หน้าเฉลย / แสดงความยินดี / จดหมายความในใจ
+            celebrate: {
+                title: "ในที่สุดเด่กแว่นก็เป็นแฟนเค้า",
+                envelopePrompt: "จิ้มที่ซองจดหมายเพื่อเปิดอ่าน 💌",
+                // ย่อหน้าจดหมาย (สามารถเพิ่มหรือแก้ไขย่อหน้าได้เลย)
+                letterParagraphs: [
+                    "ถึงเด่กแว่น ของเค้า ถึงขั้นนี้แสดงว่าตอบตกลงแล้วสิ",
+                    "   ขอบคุณที่ตอบตกลงนะคะ เค้าดีใจมากจริงๆ ขอบคุณที่ทำให้เค้าได้เรียนรู้ว่าความรักที่อบอุ่นและสบายใจมันเป็นยังไง ขอบคุณที่อยู่ตรงนี้เสมอ ไม่ว่าจะเจอเรื่องอะไรเธอก็ไม่เคยปล่อยมือไปไหน แม้ในเรื่องที่ไม่เป็นเรื่องหรือไม่ควรจะเกิดขึ้น ทั้งที่จริงๆ เธอเองก็คงไม่โอเคไม่แพ้กัน หรืออาจจะรู้สึกแย่กว่าเค้าด้วยซ้ำ แต่เธอกลับเลือกที่จะโอ๋ คอยกอดและปลอบเค้าก่อน ไม่เคยเอาอารมณ์มาลงกันเลย เธอน่ารักและใจดีกับเค้ามากๆ เลย เค้าขอบคุณนะคะที่ยังจับมือกันแล้วไม่คิดที่จะปล่อยไปไหนเลย เค้ารักเธอมากๆ เลย",
+                    "เด่กแว่นจงเจริญ!!"
+                ],
+                replayBtnText: "อ่านอีกครั้ง 💌"
+            }
+        };
+
+        // ===== ส่วนควบคุมการทำงานของเว็บ =====
+        const $ = (id) => document.getElementById(id);
+        const setText = (id, text) => { $(id).textContent = text; };
+
+        function showScene(n) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            $('scene-' + n).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        setText('loading-title', CONFIG.loading.title);
+        setText('intro-title', CONFIG.intro.title);
+        setText('intro-subtitle', CONFIG.intro.subtitle);
+        setText('intro-btn-text', CONFIG.intro.buttonText);
+        setText('scan-title', CONFIG.scan.title);
+        setText('scan-hint', CONFIG.scan.defaultHint);
+        setText('main-question-text', CONFIG.question.title);
+        setText('btn-accept', CONFIG.question.acceptBtn);
+        setText('btn-reject', CONFIG.question.rejectBtn);
+        setText('celebrate-title', CONFIG.celebrate.title);
+        setText('envelope-prompt', CONFIG.celebrate.envelopePrompt);
+        setText('replay-btn-text', CONFIG.celebrate.replayBtnText);
+
+        // หน้า 1: โหลด
+        let loaded = 0;
+        const loadingTimer = setInterval(() => {
+            loaded = Math.min(loaded + 2, 100);
+            $('loading-bar').style.width = loaded + '%';
+            setText('loading-percent', loaded + '%');
+            const list = CONFIG.loading.statuses;
+            setText('loading-status', list[Math.min(Math.floor(loaded / 100 * (list.length - 1)), list.length - 1)]);
+            if (loaded === 100) {
+                clearInterval(loadingTimer);
+                setTimeout(() => showScene(2), 700);
+            }
+        }, 70);
+
+        // หน้า 2
+        $('btn-intro-next').addEventListener('click', () => showScene(3));
+
+        // หน้า 3: กดค้างสแกนนิ้ว
+        const pad = $('fingerprint-btn');
+        let scan = 0, scanTimer = null, scanDone = false;
+
+        function paintScan() {
+            $('scan-bar').style.width = scan + '%';
+            setText('scan-percent', scan + '%');
+        }
+        function startScan(e) {
+            if (e) e.preventDefault();
+            if (scanDone || scanTimer) return;
+            pad.classList.add('scanning');
+            setText('scan-hint', CONFIG.scan.defaultHint);
+            scanTimer = setInterval(() => {
+                scan = Math.min(scan + 2, 100);
+                paintScan();
+                if (scan === 100) {
+                    scanDone = true;
+                    stopScan();
+                    setText('scan-hint', CONFIG.scan.successHint);
+                    scanSuccessEffect();
+                    setTimeout(() => { showScene(4); startTease(0); }, 1800);
+                }
+            }, 50);
+        }
+        function scanSuccessEffect() {
+            pad.style.background = '#E88D9C';
+            $('fingerprint-icon').style.color = '#FDFBF7';
+            pad.animate(
+                [{ transform: 'scale(0.95)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }],
+                { duration: 600, easing: 'ease-out' }
+            );
+            // หัวใจกระจายออกจากปุ่มสแกน
+            const box = pad.getBoundingClientRect();
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('span');
+                heart.textContent = i % 2 ? '♥' : '✦';
+                heart.style.cssText = `position:fixed;left:${box.left + box.width / 2}px;top:${box.top + box.height / 2}px;`
+                    + `color:${i % 2 ? '#E88D9C' : '#3D5486'};font-size:24px;pointer-events:none;z-index:60;`;
+                document.body.appendChild(heart);
+                const angle = (Math.PI * 2 * i) / 16;
+                heart.animate(
+                    [{ transform: 'translate(-50%,-50%) scale(0.5)', opacity: 1 },
+                     { transform: `translate(${Math.cos(angle) * 130}px, ${Math.sin(angle) * 130}px) scale(1.2)`, opacity: 0 }],
+                    { duration: 1200, easing: 'ease-out', fill: 'forwards' }
+                ).onfinish = () => heart.remove();
+            }
+        }
+        function stopScan() {
+            if (!scanTimer) return;
+            clearInterval(scanTimer);
+            scanTimer = null;
+            pad.classList.remove('scanning');
+            if (!scanDone) {
+                scan = 0;
+                paintScan();
+                setText('scan-hint', CONFIG.scan.earlyReleaseHint);
+            }
+        }
+        pad.addEventListener('pointerdown', startScan);
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => pad.addEventListener(ev, stopScan));
+        pad.addEventListener('contextmenu', e => e.preventDefault());
+        pad.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') startScan(e); });
+        pad.addEventListener('keyup', stopScan);
+
+        // หน้า 4: คำกวน 3 รอบ
+        let teaseIndex = 0, teaseTimer = null, teaseRun = 0;
+
+        // แบ่งทีละตัวอักษร ไม่ให้สระ/วรรณยุกต์ไทยแยกจากพยัญชนะ
+        const splitChars = (text) => window.Intl && Intl.Segmenter
+            ? Array.from(new Intl.Segmenter('th').segment(text), s => s.segment)
+            : Array.from(text);
+
+        async function typeTease(text) {
+            const run = ++teaseRun;
+            const el = $('tease-text');
+            el.textContent = '';
+            el.classList.add('typing-cursor');
+            for (const c of splitChars(text)) {
+                if (run !== teaseRun) return;
+                el.textContent += c;
+                await new Promise(r => setTimeout(r, 55));
+            }
+            el.classList.remove('typing-cursor');
+        }
+
+        function startTease(i) {
+            teaseIndex = i;
+            const step = CONFIG.teaseSteps[i];
+            const btn = $('btn-tease-next');
+            let sec = 1;
+            typeTease(step.text);
+            btn.disabled = true;
+            btn.textContent = `${step.buttonText} (${sec})`;
+            clearInterval(teaseTimer);
+            teaseTimer = setInterval(() => {
+                if (sec < step.waitSeconds) {
+                    btn.textContent = `${step.buttonText} (${++sec})`;
+                } else {
+                    clearInterval(teaseTimer);
+                    btn.disabled = false;
+                    btn.textContent = step.buttonText;
+                }
+            }, 1000);
+        }
+        $('btn-tease-next').addEventListener('click', () => {
+            if (teaseIndex + 1 < CONFIG.teaseSteps.length) {
+                startTease(teaseIndex + 1);
+            } else {
+                $('tease-container').classList.add('hidden');
+                startCountdown();
+            }
+        });
+
+        // นับ 1 ถึง 5 แล้วไปหน้าคำถามเอง
+        function startCountdown() {
+            let n = 1;
+            setText('countdown-number', n);
+            $('countdown-container').classList.remove('hidden');
+            const timer = setInterval(() => {
+                if (n < 5) {
+                    setText('countdown-number', ++n);
+                } else {
+                    clearInterval(timer);
+                    $('countdown-container').classList.add('hidden');
+                    $('question-container').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        // ปุ่ม "ไม่เป็น" กวนๆ
+        let rejectCount = 0, rejectX = 0, lastDodge = 0;
+
+        function dodge() {
+            if (Date.now() - lastDodge < 250) return;
+            lastDodge = Date.now();
+            const btn = $('btn-reject');
+            const texts = CONFIG.question.rejectTeaseTexts;
+            btn.textContent = texts[rejectCount % texts.length];
+            rejectCount++;
+            $('btn-accept').style.transform = `scale(${Math.min(1 + rejectCount * 0.08, 1.4)})`;
+
+            // สุ่มที่ใหม่ โดยไม่ให้หลุดกรอบ และสลับซ้าย/ขวา
+            const room = Math.max(0, ($('question-buttons-area').clientWidth - btn.offsetWidth) / 2);
+            const side = rejectX > 0 ? -1 : 1;
+            rejectX = side * room * (0.5 + Math.random() * 0.5);
+            const y = 8 + Math.random() * 45;
+            btn.style.transform = `translate(${rejectX}px, ${y}px)`;
+        }
+        $('question-buttons-area').style.paddingBottom = '56px';
+        $('btn-reject').addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(); });
+        $('btn-reject').addEventListener('click', dodge);
+
+        // หน้า 5
+        $('btn-accept').addEventListener('click', () => {
+            showScene(5);
+            launchConfetti();
+        });
+
+        let typingRun = 0;
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+        async function typeLetter() {
+            const run = ++typingRun;
+            const box = $('letter-paragraphs');
+            box.innerHTML = '';
+            for (const text of CONFIG.celebrate.letterParagraphs) {
+                const p = document.createElement('p');
+                p.className = 'typing-cursor';
+                box.appendChild(p);
+                // แบ่งทีละตัวอักษร ไม่ให้สระ/วรรณยุกต์ไทยแยกจากพยัญชนะ
+                const chars = window.Intl && Intl.Segmenter
+                    ? Array.from(new Intl.Segmenter('th').segment(text), s => s.segment)
+                    : Array.from(text);
+                for (const c of chars) {
+                    if (run !== typingRun) return;
+                    p.textContent += c;
+                    await sleep(45);
+                }
+                p.classList.remove('typing-cursor');
+                await sleep(350);
+            }
+        }
+
+        let envelopeOpened = false;
+        $('envelope-trigger').addEventListener('click', async () => {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+            $('envelope-trigger').classList.add('envelope-open');
+            await sleep(700);
+            $('envelope-section').classList.add('hidden');
+            $('letter-section').classList.remove('hidden');
+            typeLetter();
+        });
+        $('btn-replay').addEventListener('click', () => { window.scrollTo(0, 0); window.location.reload(); });
+
+        // กระดาษโปรย
+        let confettiFrame = null;
+        function launchConfetti() {
+            const canvas = $('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#3D5486', '#A8BCDF', '#E88D9C', '#DCE5F4', '#EDE5D5'];
+            const bits = Array.from({ length: 140 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -Math.random() * canvas.height,
+                w: 6 + Math.random() * 6,
+                vy: 2 + Math.random() * 3,
+                vx: -1 + Math.random() * 2,
+                a: Math.random() * Math.PI,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+            const start = performance.now();
+            cancelAnimationFrame(confettiFrame);
+            (function draw(now) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (now - start > 5000) return;
+                bits.forEach(b => {
+                    b.x += b.vx;
+                    b.y += b.vy;
+                    b.a += 0.08;
+                    ctx.save();
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate(b.a);
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2);
+                    ctx.restore();
+                });
+                confettiFrame = requestAnimationFrame(draw);
+            })(start);
+        }
+    </script>
+</body>
+</html>
